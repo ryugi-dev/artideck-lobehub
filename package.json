@@ -8,10 +8,10 @@
     "mcp",
     "mcp-app"
   ],
-  "homepage": "https://github.com/Innei/artideck-lobehub#readme",
+  "homepage": "https://github.com/ryugi-dev/artideck-lobehub#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Innei/artideck-lobehub.git"
+    "url": "git+https://github.com/ryugi-dev/artideck-lobehub.git"
   },
   "license": "MIT",
   "author": "Innei",

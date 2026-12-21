@@ -26,7 +26,7 @@ LobeHub 自带的 agent，以及通过 LobeHub 运行的 Claude Code、Codex 都
 ## 安装
 
 ```sh
-git clone https://github.com/Innei/artideck-lobehub
+git clone https://github.com/ryugi-dev/artideck-lobehub
 node artideck-lobehub/src/cli.mjs install
 ```
 

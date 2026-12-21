@@ -26,7 +26,7 @@ Some parts need LobeHub changes that are still in review: the home page card nee
 ## Install
 
 ```sh
-git clone https://github.com/Innei/artideck-lobehub
+git clone https://github.com/ryugi-dev/artideck-lobehub
 node artideck-lobehub/src/cli.mjs install
 ```
 
