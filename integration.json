@@ -1,0 +1,18 @@
+{
+  "manifest": 1,
+  "name": "lobehub",
+  "label": "LobeHub",
+  "version": "0.1.0",
+  "command": ["node", "src/main.mjs"],
+  "panel": true,
+  "conversation": {
+    "id": "LOBEHUB_TOPIC_ID",
+    "turn": "LOBEHUB_OPERATION_ID",
+    "context": {
+      "agentId": "LOBEHUB_AGENT_ID",
+      "deviceId": "LOBEHUB_DEVICE_ID",
+      "workspaceId": "LOBEHUB_WORKSPACE_ID"
+    },
+    "envPrefix": "LOBEHUB_"
+  }
+}

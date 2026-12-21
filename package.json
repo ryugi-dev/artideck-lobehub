@@ -1,0 +1,32 @@
+{
+  "name": "artideck-lobehub",
+  "version": "0.1.0",
+  "description": "Artideck in LobeHub: artifacts beside the conversation, feedback back into it",
+  "keywords": [
+    "artideck",
+    "lobehub",
+    "mcp",
+    "mcp-app"
+  ],
+  "homepage": "https://github.com/Innei/artideck-lobehub#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Innei/artideck-lobehub.git"
+  },
+  "license": "MIT",
+  "author": "Innei",
+  "type": "module",
+  "bin": {
+    "artideck-lobehub": "src/cli.mjs"
+  },
+  "files": [
+    "integration.json",
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
