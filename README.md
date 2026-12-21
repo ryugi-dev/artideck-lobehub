@@ -12,16 +12,16 @@
 It works with LobeHub's own agents and with Claude Code or Codex run through LobeHub.
 
 > [!NOTE]
-> The plugin is not usable with released versions yet. It needs an Artideck with the `adeck integration` command and a LobeHub with the features listed below.
+> Set the conversation to run on **This computer**. In a cloud sandbox the agent writes on another machine, where neither your Artideck nor this plugin is installed: the panel cannot open the result and the reply gets no Artideck card.
 
 ## Requirements
 
-- Artideck with `adeck integration`
+- Artideck 2.3.6 or later. Feedback shows as a card once Artideck sends the comments along; before that it is a plain message.
 - The LobeHub desktop app, with the `mcp_apps` feature flag on. The web app does not show connectors on your computer.
 - The LobeHub CLI `lh`, signed in with `lh login`
 - Node.js 20 or later
 
-Some parts need LobeHub changes that are still in review: the home page card needs [#25471](https://github.com/lobehub/lobehub/pull/25471), and the cards under a reply and the "This conversation" group need [#25474](https://github.com/lobehub/lobehub/pull/25474). The panel and the feedback work without them.
+The home page card needs a LobeHub with [#25471](https://github.com/lobehub/lobehub/pull/25471), and the cards under a reply and the "This conversation" group need [#25474](https://github.com/lobehub/lobehub/pull/25474). The panel and the feedback work without them.
 
 ## Install
 
@@ -45,7 +45,7 @@ Artideck knows nothing about LobeHub. [`integration.json`](./integration.json) n
 
 | Event      | When                                                             | What the plugin does                  |
 | ---------- | ---------------------------------------------------------------- | ------------------------------------- |
-| `feedback` | You submitted answers or commented, and the agent is not working | `lh topic send` into the conversation |
+| `feedback` | You submitted answers or commented, and the agent is not working | `lh topic send`, shown as a card     |
 | `waiting`  | The agent stopped and something waits for you                    | `lh brief create`                     |
 | `settled`  | Nothing waits any more                                           | `lh brief resolve`                    |
 | `checked`  | The agent checked an artifact, from inside its own turn          | `lh work create`                      |

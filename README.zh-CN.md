@@ -12,16 +12,16 @@
 LobeHub 自带的 agent，以及通过 LobeHub 运行的 Claude Code、Codex 都能用。
 
 > [!NOTE]
-> 目前已发布的版本还用不了这个插件。它需要带 `adeck integration` 命令的 Artideck，以及带有下面所列功能的 LobeHub。
+> 对话的执行位置要选「This computer」。在 Cloud sandbox 里，agent 写在另一台机器上，那里没有你的 Artideck，也没有这个插件：面板打不开它写的作品，回复下面也没有 Artideck 卡片。
 
 ## 需要什么
 
-- 带 `adeck integration` 命令的 Artideck
+- Artideck 2.3.6 或更新版本。等 Artideck 把评论内容一起交给插件后，反馈会显示成卡片；在那之前是一条普通消息
 - LobeHub 桌面端，并打开 `mcp_apps` 功能开关。网页版不显示本机的连接器
 - LobeHub 的命令行 `lh`，已用 `lh login` 登录
 - Node.js 20 或更新版本
 
-有些功能依赖 LobeHub 还在审查的改动：首页卡片需要 [#25471](https://github.com/lobehub/lobehub/pull/25471)，回复下的卡片和列表里的「这个对话」分组需要 [#25474](https://github.com/lobehub/lobehub/pull/25474)。没有它们，面板和反馈照样能用。
+首页卡片需要带有 [#25471](https://github.com/lobehub/lobehub/pull/25471) 的 LobeHub，回复下的卡片和列表里的「这个对话」分组需要 [#25474](https://github.com/lobehub/lobehub/pull/25474)。没有它们，面板和反馈照样能用。
 
 ## 安装
 
@@ -45,7 +45,7 @@ Artideck 本身不认识 LobeHub。[`integration.json`](./integration.json) 写�
 
 | 事件       | 什么时候                                  | 插件做什么                      |
 | ---------- | ----------------------------------------- | ------------------------------- |
-| `feedback` | 你提交了答案或写了评论，而 agent 没在工作 | 用 `lh topic send` 发进那个对话 |
+| `feedback` | 你提交了答案或写了评论，而 agent 没在工作 | 用 `lh topic send` 发进那个对话，显示成卡片 |
 | `waiting`  | agent 停了，还有东西等你                  | `lh brief create`               |
 | `settled`  | 没有东西等你了                            | `lh brief resolve`              |
 | `checked`  | agent 在自己的这一轮里检查了作品          | `lh work create`                |

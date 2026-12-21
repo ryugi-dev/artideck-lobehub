@@ -1,3 +1,4 @@
+import { card } from './card.mjs';
 import { lh } from './lh.mjs';
 
 const ID = /^[\da-z][\w-]{0,127}$/i;
@@ -26,9 +27,10 @@ const nameOf = (type) => (type === 'html' ? 'HTML' : type[0].toUpperCase() + typ
 
 export const events = {
   // `topic send` queues behind a running turn, where `agent run` would take its place.
-  async feedback({ context, conversation, prompt }) {
+  async feedback({ comments, context, conversation, prompt, title }) {
     const topic = idOf(conversation, 'conversation');
-    await lh(['topic', 'send', topic, '-c', prompt, '--json'], scoped(context));
+    const message = comments?.length ? card({ comments, prompt, title }) : prompt;
+    await lh(['topic', 'send', topic, '-c', message, '--json'], scoped(context));
   },
 
   async waiting({ context, conversation, count, title }) {
