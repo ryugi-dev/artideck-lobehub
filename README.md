@@ -33,7 +33,9 @@ node artideck-lobehub/src/cli.mjs install
 This does two things:
 
 1. `adeck integration add` copies the plugin next to your Artideck data.
-2. `lh connector add` registers the Artideck panel as a connector named `artideck`, replacing one with that name.
+2. `lh connector add` registers the Artideck panel as a connector named `artideck` in your personal space, replacing one with that name.
+
+You see it in conversations of your personal space. To use it in a workspace, run the command again with `--workspace <id>` (`lh workspace list` shows the ids); every member of that workspace sees the connector.
 
 Use `--hub <url>` when Artideck does not run at `http://127.0.0.1:27319`. `node artideck-lobehub/src/cli.mjs uninstall` undoes both; your artifacts stay.
 

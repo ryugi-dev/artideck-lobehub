@@ -33,7 +33,9 @@ node artideck-lobehub/src/cli.mjs install
 它做两件事：
 
 1. 用 `adeck integration add` 把插件复制到 Artideck 的数据目录旁边。
-2. 用 `lh connector add` 把 Artideck 面板登记成名为 `artideck` 的连接器，已有同名的会被替换。
+2. 用 `lh connector add` 把 Artideck 面板登记成你个人空间里名为 `artideck` 的连接器，已有同名的会被替换。
+
+它只出现在个人空间的对话里。要在团队空间里用，再运行一次并加上 `--workspace <id>`（`lh workspace list` 能看到 ID）；那个空间的所有成员都会看到这个连接器。
 
 Artideck 不在 `http://127.0.0.1:27319` 时，加上 `--hub <地址>`。`node artideck-lobehub/src/cli.mjs uninstall` 会撤销这两步，作品不受影响。
 
